@@ -2,42 +2,40 @@
 
 Đọc [PLAN.md](PLAN.md) trước. File này nói ai làm gì, xong khi nào, giao gì cho ai.
 
+Lịch 7 ngày. Việc ghi *(làm thêm)* chỉ làm khi mọi việc khác đã xong.
+
 ## Tóm tắt
 
 | | Hệ thống | BQ (EDA, tính, biểu đồ) | Phần chung |
 |---|---|---|---|
 | **Đạt** | – | BQ1, BQ2, BQ5 | Ráp dashboard, kiểu hình chung |
-| **Thành viên A** | Lưu trữ và xử lý lô: HDFS, YARN, Spark, MapReduce | BQ4 | Hồ sơ dữ liệu, làm sạch |
-| **Thành viên B** | Luồng và phục vụ: Kafka, Spark Streaming, Cassandra, Trino | BQ3 | Màn Sức khoẻ hệ thống |
+| **Thành viên A** | Lưu trữ và xử lý lô: HDFS, YARN, Spark | BQ4 | Hồ sơ dữ liệu, làm sạch |
+| **Thành viên B** | Luồng và phục vụ: Kafka, Spark Streaming, Cassandra | BQ3 | Màn Sức khoẻ hệ thống |
 | **Cả ba** | Chọn công nghệ, giải thích được cả hệ | Kiểm chéo số của nhau | **Báo cáo và slide** |
 
 Mỗi người lo **trọn** BQ của mình: xem dữ liệu → tính → kiểm → vẽ → viết → tự thuyết trình.
 
+| Ngày | Đạt | Thành viên A | Thành viên B |
+|---|---|---|---|
+| 1 | EDA BQ1, BQ2 trên JSON | Dựng HDFS, YARN, Spark | Dựng Kafka, Cassandra |
+| 2 | EDA BQ5, hàm vẽ sân | Silver 50 trận | Bộ phát lại, EDA BQ3 |
+| 3 | BQ1, BQ2 trên Spark | Silver đủ, mức thường BQ3 | App luồng BQ3 |
+| 4 | BQ5 trên Spark | BQ4 | BQ3 đúng số, lưu tin thô |
+| 5 | Ráp dashboard | Đo hiệu năng, BQ3 bản lô | Nạp Cassandra, màn Sức khoẻ |
+| 6 | Rà hình, viết, slide | Thử tắt máy, viết, slide | Thử tắt máy, viết, slide |
+| 7 | Ghép slide, tập | Kiểm số lần cuối, tập | Quay video demo, tập |
+
 ## Đạt: BQ1, BQ2, BQ5 và visualization
 
-**Tuần 1**
-
-- [ ] Thử định nghĩa BQ1, 2, 5 trên 50 file JSON bằng Python hoặc DuckDB. Xong khi: có file EDA cho từng BQ.
-- [ ] Vẽ phác ba màn hình dashboard. Xong khi: A và B đồng ý chỗ đặt hình của mình.
-- [ ] Chốt kiểu hình chung: màu, cỡ chữ, cách vẽ sân. Xong khi: có hàm vẽ sân dùng chung cho cả nhóm.
-
-**Tuần 2**
-
-- [ ] Job Spark cho BQ1, 2, 5, chạy trên Silver của A. Xong khi: khớp số ở mục 6 của PLAN.
-- [ ] Bảng bằng chứng: mỗi dòng một pha góp vào câu trả lời. Xong khi: từ câu trả lời tìm ra được trận và phút.
-- [ ] Kiểm độ tin cậy từng BQ. Xong khi: nói được câu nào chắc, câu nào không, vì sao.
-
-**Tuần 3**
-
-- [ ] BQ1: sân chia năm làn, ghi phần trăm và mức chung của giải.
-- [ ] BQ2: cột lợi ròng theo khoảng cách tới khung thành, có khoảng tin cậy.
-- [ ] BQ5: thanh ngang ba tên; bấm vào tên thì hiện bản đồ nhiệt.
-- [ ] Ráp hình của A và B vào dashboard. Xong khi: màn Trước trận và Trong trận chạy với dữ liệu thật, bấm ra được từng pha.
-
-**Tuần 4**
-
-- [ ] Rà mọi hình: tiêu đề là một kết luận, đọc được khi chiếu lên màn hình lớn.
-- [ ] Tự bật được cả hệ thống và demo từ đầu tới cuối.
+- [ ] **Ngày 1.** Thử định nghĩa BQ1, BQ2 trên 50 file JSON bằng Python hoặc DuckDB. Xong khi: mỗi BQ có một file EDA.
+- [ ] **Ngày 2.** EDA BQ5. Hàm vẽ sân, màu, cỡ chữ dùng chung. Xong khi: A và B dùng được hàm vẽ sân.
+- [ ] **Ngày 3.** Job Spark và biểu đồ cho BQ1, BQ2. Viết trên Silver 50 trận trước.
+  - BQ1: sân chia năm làn, ghi phần trăm và mức chung của giải.
+  - BQ2: cột lợi ròng theo khoảng cách tới khung thành, có khoảng tin cậy.
+- [ ] **Ngày 4.** Job Spark và biểu đồ BQ5: thanh ngang ba tên, bấm vào tên thì hiện bản đồ nhiệt. Chạy lại BQ1, BQ2 trên Silver đủ. Xong khi: cả ba BQ khớp số ở mục 6 của PLAN, và mỗi câu trả lời kèm danh sách trận, phút.
+- [ ] **Ngày 5.** Ráp dashboard, gồm cả hình của A và B. Xong khi: chạy với dữ liệu thật, bấm ra được từng pha.
+- [ ] **Ngày 6.** Rà mọi hình: tiêu đề là một kết luận, chiếu lên màn hình lớn vẫn đọc được. Viết báo cáo, làm slide.
+- [ ] **Ngày 7.** Ghép slide cho cùng một kiểu. Tự bật được cả hệ và demo từ đầu tới cuối.
 
 **Phải trả lời được:**
 
@@ -47,31 +45,14 @@ Mỗi người lo **trọn** BQ của mình: xem dữ liệu → tính → kiể
 
 ## Thành viên A: lưu trữ, xử lý lô, BQ4
 
-**Tuần 1**
-
-- [ ] Dựng HDFS, YARN, Spark bằng Docker. Xong khi: HDFS và YARN đều thấy 3 node.
-- [ ] Hồ sơ dữ liệu: số trận, số dòng, loại sự kiện, các lỗi ở mục 4 của PLAN. Xong khi: tự đếm lại được từng con số.
-- [ ] Bronze: gộp file nhỏ, tách file hỏng ra riêng.
-- [ ] Silver cho 50 trận. **Giao cho Đạt và B cuối tuần 1**, kèm danh sách cột.
-
-**Tuần 2**
-
-- [ ] Silver đủ. Xong khi: 13.911.986 dòng, không trùng, 0 trận sai tỷ số.
-- [ ] Mức thường của BQ3 cho từng cặp đấu. **Giao cho B giữa tuần 2.**
-- [ ] BQ4: EDA và job Spark. Xong khi: khớp số ở mục 6 của PLAN.
-- [ ] MapReduce đếm đường chuyền thành công theo đội và ô sân. Xong khi: khớp Spark.
-
-**Tuần 3**
-
-- [ ] Biểu đồ BQ4: vòng cấm chia vùng, ghi phần trăm và mức chung. Giao cho Đạt ráp.
-- [ ] Công bố Gold: kiểm chất lượng đạt mới cho dashboard dùng bản mới. Xong khi: cố ý làm sai dữ liệu thì bản cũ vẫn được giữ.
-- [ ] Tính lại BQ3 bằng lô từ tin thô của B, để so với luồng.
-- [ ] Thử tắt một máy khi Spark đang ghi.
-
-**Tuần 4**
-
-- [ ] Đo: số executor, JSON và Parquet, file nhỏ và file gộp, MapReduce và Spark, DuckDB và Spark.
-- [ ] Đổi vai: dựng phần của B từ đầu theo hướng dẫn của B, ghi lại chỗ thiếu.
+- [ ] **Ngày 1.** Dựng HDFS, YARN, Spark bằng Docker. Để máy tải đủ dữ liệu qua đêm. Xong khi: HDFS và YARN đều thấy 3 node.
+- [ ] **Ngày 2.** Gộp file nhỏ (Bronze), làm sạch 50 trận (Silver), đếm từng lỗi ở mục 4 của PLAN. **Giao Silver 50 trận cho Đạt và B cuối ngày**, kèm danh sách cột.
+- [ ] **Ngày 3.** Silver đủ. Xong khi: 13.911.986 dòng, không trùng, 0 trận sai tỷ số. **Giao mức thường BQ3 cho B cuối ngày.**
+- [ ] **Ngày 4.** BQ4: EDA, job Spark, biểu đồ (vòng cấm chia vùng, phần trăm và mức chung). Xong khi: khớp số ở mục 6 của PLAN, giao hình cho Đạt.
+- [ ] **Ngày 5.** Đo: số executor, JSON và Parquet, DuckDB và Spark. Tính lại BQ3 bằng lô từ tin thô của B. Xong khi: khớp bản luồng từng phút.
+- [ ] **Ngày 6.** Sáng: tắt một máy khi Spark đang ghi, kiểm dữ liệu vẫn đủ. Chiều: viết báo cáo, làm slide.
+- [ ] **Ngày 7.** Kiểm lại mọi số trong slide và báo cáo khớp với hệ thống.
+- [ ] *(làm thêm)* Chặn bản Gold lỗi trước khi lên dashboard. MapReduce so với Spark. File nhỏ so với file gộp.
 
 **Phải trả lời được:**
 
@@ -82,31 +63,18 @@ Mỗi người lo **trọn** BQ của mình: xem dữ liệu → tính → kiể
 
 ## Thành viên B: luồng, phục vụ, BQ3
 
-**Tuần 1**
-
-- [ ] Dựng Kafka và Cassandra bằng Docker. Xong khi: đủ 3 broker và 3 node.
-- [ ] Bộ phát lại: đọc file JSON của một trận, gửi vào Kafka theo đúng thứ tự, chỉnh được tốc độ. Xong khi: phát trận 3754290 không lỗi.
-- [ ] Chốt topic và bảng Cassandra với A và Đạt **trong ba ngày đầu**.
-
-**Tuần 2**
-
-- [ ] BQ3: EDA và app Spark Streaming. Xong khi: vàng ở phút 20, 73–75, 80 và đỏ ở phút 81.
-- [ ] Xử lý tin hỏng, tin trùng, tin đến trễ. Xong khi: cố ý gửi tin xấu mà kết quả vẫn đúng.
-- [ ] App lưu mọi tin thô vào HDFS. Xong khi: số dòng lưu bằng số tin đã gửi. **Giao cho A.**
-
-**Tuần 3**
-
-- [ ] Nạp Gold vào Cassandra. Xong khi: số dòng bằng nhau, chạy lại không bị nhân đôi.
-- [ ] Trino đọc được HDFS và Cassandra. Xong khi: một câu SQL ghép được hai kho.
-- [ ] Biểu đồ BQ3: cột theo phút có màu cảnh báo, đường 15 phút, vạch bàn thắng. Giao cho Đạt ráp.
-- [ ] Màn Sức khoẻ: độ trễ, tin hỏng, tin trễ, số máy đang chạy.
-- [ ] So BQ3 của luồng với bản lô của A. Xong khi: khớp từng phút.
-
-**Tuần 4**
-
-- [ ] Thử lỗi: tắt một broker, tắt rồi bật app luồng, tắt một node Cassandra.
-- [ ] Đo độ trễ khi phát 1 trận và 12 trận.
-- [ ] Đổi vai: dựng phần của A từ đầu theo hướng dẫn của A, ghi lại chỗ thiếu.
+- [ ] **Ngày 1.** Dựng Kafka và Cassandra bằng Docker. Chốt topic và bảng Cassandra với A và Đạt. Xong khi: đủ 3 broker và 3 node.
+- [ ] **Ngày 2.** Bộ phát lại: đọc file JSON của một trận, gửi vào Kafka đúng thứ tự, chỉnh được tốc độ. EDA BQ3. Xong khi: phát trận 3754290 không lỗi.
+- [ ] **Ngày 3.** App Spark Streaming tính BQ3, ghi vào Cassandra. Dùng tạm mức thường −0,613 ở mục 6 của PLAN.
+- [ ] **Ngày 4.** Xong khi:
+  - BQ3 ra vàng ở phút 20, 73–75, 80 và đỏ ở phút 81.
+  - Gửi thử tin hỏng, trùng, trễ mà kết quả vẫn đúng.
+  - Mọi tin thô nằm trong HDFS, **giao cho A cuối ngày**.
+  - Có biểu đồ BQ3: cột theo phút có màu cảnh báo, đường 15 phút, vạch bàn thắng. Giao cho Đạt.
+- [ ] **Ngày 5.** Sáng: nạp Gold vào Cassandra, chạy lại không bị nhân đôi. Chiều: màn Sức khoẻ (độ trễ, tin hỏng, tin trễ, số máy đang chạy).
+- [ ] **Ngày 6.** Sáng: tắt một broker; tắt rồi bật app luồng; tắt một node Cassandra. Chiều: viết báo cáo, làm slide.
+- [ ] **Ngày 7.** Quay video demo dự phòng.
+- [ ] *(làm thêm)* Trino đọc HDFS và Cassandra. Phát 12 trận cùng lúc.
 
 **Phải trả lời được:**
 
@@ -119,17 +87,18 @@ Mỗi người lo **trọn** BQ của mình: xem dữ liệu → tính → kiể
 
 | Giao cái gì | Từ → cho | Hạn | Trong lúc chờ |
 |---|---|---|---|
-| Tên topic, bảng Cassandra, tên cột | cả ba chốt | ngày 3 | – |
-| Silver 50 trận | A → Đạt, B | cuối tuần 1 | làm thẳng trên file JSON |
-| Hàm vẽ sân, kiểu hình chung | Đạt → A, B | cuối tuần 1 | – |
-| Mức thường BQ3 | A → B | giữa tuần 2 | dùng tạm số −0,613 ở mục 6 của PLAN |
-| Tin thô của trận đã phát | B → A | cuối tuần 2 | – |
-| Gold BQ1, 2, 4, 5 | Đạt, A → B | cuối tuần 2 | B tạo bảng với dữ liệu giả |
-| Biểu đồ BQ3, BQ4 | B, A → Đạt | giữa tuần 3 | ráp hình của mình trước |
+| Tên topic, bảng Cassandra, tên cột | cả ba chốt | ngày 1 | – |
+| Silver 50 trận | A → Đạt, B | cuối ngày 2 | làm thẳng trên file JSON |
+| Hàm vẽ sân, kiểu hình chung | Đạt → A, B | cuối ngày 2 | – |
+| Silver đủ | A → Đạt | cuối ngày 3 | viết job trên 50 trận |
+| Mức thường BQ3 | A → B | cuối ngày 3 | dùng số −0,613 |
+| Tin thô của trận đã phát | B → A | cuối ngày 4 | – |
+| Gold BQ1, 2, 4, 5 | Đạt, A → B | cuối ngày 4 | tạo bảng với dữ liệu giả |
+| Biểu đồ BQ3, BQ4 | B, A → Đạt | cuối ngày 4 | ráp hình của mình trước |
 
 ## Báo cáo: cả ba cùng viết
 
-Ai làm phần nào viết phần đó. Viết ngay khi làm xong, đừng để dồn tuần 4.
+Ai làm phần nào viết phần đó. Mỗi ngày lưu sẵn số và ảnh, chiều ngày 6 viết thành chương; AI nháp được, người viết phải kiểm từng số.
 
 | Chương | Viết chính | Đọc soát |
 |---|---|---|
@@ -145,7 +114,7 @@ Ai làm phần nào viết phần đó. Viết ngay khi làm xong, đừng để
 
 ## Slide: cả ba cùng làm
 
-Ai trình bày slide nào thì làm slide đó. Đạt gộp và chỉnh cho cùng một kiểu.
+Ai trình bày slide nào thì làm slide đó. Xong nháp cuối ngày 6, Đạt gộp sáng ngày 7.
 
 | Phần | Số slide | Người |
 |---|---|---|
@@ -162,7 +131,7 @@ Ai trình bày slide nào thì làm slide đó. Đạt gộp và chỉnh cho cù
 
 ## Trước khi nộp
 
-- [ ] Một người dựng lại phần **không phải của mình** từ máy sạch, theo hướng dẫn mà người kia viết.
+- [ ] Mỗi người bật được và giải thích được phần **không phải của mình** trong 5 phút.
 - [ ] Mọi số ở mục 6 của PLAN khớp, có log hoặc ảnh.
 - [ ] Cả 5 BQ bấm ra được trận và từng pha.
 - [ ] Báo cáo, slide, dashboard đều ghi nguồn StatsBomb.

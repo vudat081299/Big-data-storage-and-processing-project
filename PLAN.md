@@ -79,8 +79,8 @@ flowchart LR
   GD --> CA[(Cassandra)]
   SS --> CA
   CA --> DB[Dashboard]
-  SV --> TR[Trino] --> DB
-  GD --> TR
+  SV -.-> TR[Trino, làm thêm]
+  GD -.-> TR
 ```
 
 - **Bronze:** dữ liệu thô, chỉ gộp file nhỏ. **Silver:** đã làm sạch, lưu Parquet. **Gold:** bảng trả lời BQ.
@@ -91,13 +91,13 @@ flowchart LR
 | HDFS, 3 node, mỗi khối 3 bản | lưu trữ | mất một máy vẫn còn dữ liệu |
 | YARN | chia tài nguyên | một chỗ quản lý mọi job |
 | Spark | xử lý lô | chạy song song, có bộ tối ưu |
-| MapReduce | một phép đếm để so với Spark | thấy khác nhau giữa hai mô hình |
 | Kafka, 3 broker | nhận sự kiện của trận | đọc lại được sau sự cố |
 | Spark Structured Streaming | tính BQ3 theo phút | cùng cách viết với phần lô |
 | Cassandra, 3 node | trả lời nhanh cho dashboard | mất một node vẫn đọc và ghi được |
-| Trino | hỏi SQL trên HDFS và Cassandra | không phải viết job |
 | Streamlit + Plotly | dashboard | vẽ được sân bóng, bấm ra từng pha |
 | Docker Compose | dựng cả cụm trên một máy | mỗi container đóng vai một máy |
+| *Làm thêm:* MapReduce | một phép đếm để so với Spark | thấy khác nhau giữa hai mô hình |
+| *Làm thêm:* Trino | hỏi SQL trên HDFS và Cassandra | không phải viết job |
 
 Máy chạy đủ dữ liệu: khoảng 4 core, 15 GB RAM, 60 GB đĩa trống. RAM không đủ bật mọi thứ cùng lúc nên chia nhóm: lô, luồng, xem dashboard. Máy yếu hơn thì làm với 50 trận.
 
@@ -114,21 +114,35 @@ Tải ở [StatsBomb Open Data](https://github.com/statsbomb/open-data). Phải 
 | Luân lưu nằm ở `period` 5 | không cộng vào tỷ số |
 | Thời gian quay về 0 ở mỗi hiệp | luôn gom theo cả `match_id` và `period` |
 
-## 5. Các bước làm
+## 5. Lịch 7 ngày
 
-Lịch 4 tuần là đề xuất. Có hạn nộp thật thì chỉnh lại, giữ nguyên thứ tự.
+Mỗi người mỗi ngày một việc chính, có AI hỗ trợ viết code và gỡ lỗi.
 
-| Bước | Làm gì | Ai | Xong khi |
-|---|---|---|---|
-| **0. Chuẩn bị** (đầu tuần 1) | Đọc kế hoạch, thử máy, tải 50 trận, chốt tên bảng và tên cột | cả nhóm | ai cũng có 50 trận trên máy |
-| **1. Dựng cụm** (tuần 1) | HDFS, YARN, Spark; Kafka, Cassandra | A, B | mỗi hệ thấy đủ 3 node |
-| **2. Hiểu và làm sạch** (tuần 1–2) | Hồ sơ dữ liệu, EDA cho từng BQ, Bronze → Silver | A làm Silver; ai có BQ thì EDA cho BQ đó | Silver đủ 13.911.986 dòng |
-| **3. Tính BQ** (tuần 2) | Job Gold cho BQ1, 2, 4, 5; app luồng cho BQ3 | mỗi người BQ của mình | khớp số ở mục 6 |
-| **4. Nối và hiển thị** (tuần 3) | Nạp Cassandra, Trino, dashboard | B nạp; mỗi người vẽ BQ của mình; Đạt ráp | dashboard đọc dữ liệu thật |
-| **5. Thử lỗi và đo** (tuần 3–4) | Các phép ở mục 7 | A phần lô, B phần luồng | có bảng số và kết luận |
-| **6. Viết và tập** (tuần 4) | Báo cáo, slide, video dự phòng, tập hai lần | cả nhóm | mỗi người nói được phần mình không nhìn giấy |
+| Ngày | Làm gì | Mốc cuối ngày |
+|---|---|---|
+| **1. Dựng nền** | Tải dữ liệu, chốt tên bảng và cột. A dựng cụm lô, B dựng cụm luồng, Đạt thử BQ trên file JSON | Cả hai cụm thấy đủ 3 node |
+| **2. Làm sạch** | A làm Silver 50 trận. B làm bộ phát lại. Đạt xong EDA, hàm vẽ sân | Có Silver 50 trận; phát được một trận vào Kafka |
+| **3. Tính** | A chạy Silver đủ. B viết app luồng BQ3. Đạt làm BQ1, BQ2 | Silver đủ 13.911.986 dòng |
+| **4. Đủ 5 BQ** | A làm BQ4. B hoàn thiện BQ3. Đạt làm BQ5 | Cả 5 BQ khớp số ở mục 6, có biểu đồ |
+| **5. Nối lại** | B nạp Cassandra. Đạt ráp dashboard. A đo hiệu năng | Dashboard chạy với dữ liệu thật |
+| **6. Viết** | Sáng thử tắt máy. Chiều viết báo cáo, làm slide | Báo cáo đủ chương, slide có nháp |
+| **7. Tập và nộp** | Ghép slide, quay video dự phòng, tập hai lần | Nộp |
 
-Phần không được chờ nhau: Đạt và B thử định nghĩa BQ ngay trên 50 file JSON, chưa cần Silver.
+- Cuối ngày nhắn nhóm ba dòng: xong gì, kẹt gì, mai làm gì. Lưu luôn ảnh và số để viết báo cáo.
+- Silver chưa xong thì Đạt và B vẫn làm được trên file JSON.
+- Silver đủ chạy không nổi thì chỉ xử lý bốn giải dùng cho BQ (1.517 trận, 5.321.459 dòng) và ghi rõ trong báo cáo.
+- Trễ mốc nào thì bỏ phần "làm thêm" trước, rồi nhờ người đang rảnh hỗ trợ.
+
+**Dùng AI thế nào:**
+
+| AI đỡ | Người làm phải tự lo |
+|---|---|
+| Viết cấu hình Docker, khung job Spark, app luồng, biểu đồ | Đưa đúng định nghĩa BQ ở mục 2 và lỗi dữ liệu ở mục 4 |
+| Đọc log, tìm lỗi | Chạy thật và so với số ở mục 6 |
+| Giải thích khái niệm, hỏi thử như thầy cô | Tự nói lại được, không nhìn giấy |
+| Nháp báo cáo, slide từ kết quả đã có | Kiểm từng con số, sửa lại bằng lời của mình |
+
+Xem trước quy định của môn về dùng AI.
 
 ## 6. Số để đối chiếu
 
@@ -137,7 +151,7 @@ Các số này chỉ đúng khi chạy **đủ** dữ liệu. Bản 50 trận ch
 | Phần | Phải ra |
 |---|---|
 | Silver | 13.911.986 dòng, 3.961 trận, `event_id` không trùng, 0 trận sai tỷ số |
-| MapReduce đếm đường chuyền thành công theo đội và ô sân (chia 6 × 5) | 10.555 dòng, tổng 2.973.962 |
+| *Làm thêm:* MapReduce đếm đường chuyền thành công theo đội và ô sân (chia 6 × 5) | 10.555 dòng, tổng 2.973.962 |
 | BQ1, số lượt theo năm làn | 10.068; 5.307; 5.184; 5.163; 10.173 |
 | BQ2, đường chuyền ở x < 30 | 45.335 bị ép; 113.490 không bị ép |
 | BQ3, mức thường của City ở trận gặp Leicester | −0,613 đường chuyền mỗi phút |
@@ -161,10 +175,10 @@ Ra số khác thì tìm nguyên nhân trước, đừng sửa số cho khớp.
 
 - Spark với 1, 2, 3 executor.
 - Đọc JSON so với Parquet.
-- Nhiều file nhỏ so với ít file gộp.
-- MapReduce so với Spark.
 - Spark trên cụm so với DuckDB trên một máy.
-- Độ trễ của luồng khi phát 1 trận và 12 trận cùng lúc.
+- Độ trễ của luồng khi phát một trận (một lần phát là đủ).
+
+**Làm thêm nếu kịp, theo thứ tự:** chặn bản Gold lỗi trước khi lên dashboard → Trino → MapReduce so với Spark → nhiều file nhỏ so với ít file gộp → phát 12 trận cùng lúc.
 
 ## 8. Phải nói thẳng khi bảo vệ
 
@@ -189,13 +203,11 @@ docs/        báo cáo, nhật ký quyết định, kết quả đo
 slides/      slide và video dự phòng
 ```
 
-- Mỗi việc một nhánh, vào `main` qua pull request, người khác chạy thử rồi mới gộp.
+- Mỗi việc một nhánh, vào `main` qua pull request, người khác xem nhanh rồi gộp trong ngày.
 - Mỗi lựa chọn quan trọng ghi một dòng vào `docs/decisions.md`: chọn gì, bỏ gì, vì sao.
-- Họp mỗi tuần 45 phút, ai cũng demo một thứ chạy được. Kẹt quá nửa ngày thì nhắn ngay.
 - Không nộp dòng code nào mà mình không giải thích được.
 
-**Thiếu giờ thì bỏ theo thứ tự:** phép đo 12 trận → MapReduce → Trino.
-**Không được bỏ:** Bronze → Silver → Gold, luồng BQ3, một phép tắt máy, biểu đồ của cả 5 BQ.
+**Không được bỏ dù thiếu giờ:** Bronze → Silver → Gold, luồng BQ3, một phép tắt máy, biểu đồ của cả 5 BQ.
 
 ## 10. Tham khảo
 
